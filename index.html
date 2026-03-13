@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dual Studios × Sunreef Yachts — Production Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --white: #f5f2ec;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --charcoal: #1a1a1a;
+    --muted: #8a8478;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    transition: all 0.4s ease;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-right {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 80px;
+    overflow: hidden;
+  }
+  .hero-video-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .hero-video-wrap iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 177.78vh; /* 16:9 */
+    height: 100vh;
+    min-width: 100%;
+    min-height: 56.25vw;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    border: none;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.45) 50%, rgba(8,8,8,0.35) 100%);
+  }
+  .hero-tag {
+    position: relative;
+    z-index: 2;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+    display: block;
+  }
+  .hero-title {
+    position: relative;
+    z-index: 2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 8vw, 110px);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    position: relative;
+    z-index: 2;
+    margin-top: 28px;
+    max-width: 480px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-cta {
+    position: relative;
+    z-index: 2;
+    margin-top: 44px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 40px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost::after { content: '↓'; font-size: 16px; }
+
+  .scroll-hint {
+    position: absolute;
+    z-index: 2;
+    right: 60px; bottom: 80px;
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.2s forwards;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  /* AVAILABILITY BAR */
+  .avail-bar {
+    background: rgba(201,169,110,0.06);
+    border-top: 1px solid rgba(201,169,110,0.15);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .avail-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .avail-dates { display: flex; gap: 32px; }
+  .avail-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--white);
+  }
+  .avail-date .note {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* SHARED */
+  .section-wrap {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 100px 60px;
+    border-top: 1px solid rgba(201,169,110,0.12);
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 52px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-label::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--gold);
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 300;
+    margin-bottom: 60px;
+    line-height: 1.05;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* INTRO */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .intro-grid h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 54px);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .intro-grid h2 em { font-style: italic; color: var(--gold-light); }
+  .intro-right p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .intro-right p strong { color: var(--white); font-weight: 400; }
+
+  /* SCOPE */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 8px;
+  }
+  .scope-card {
+    background: var(--charcoal);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .scope-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .scope-card:hover { background: #1f1e1a; }
+  .scope-card:hover::after { transform: scaleX(1); }
+  .scope-num {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .scope-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 14px;
+  }
+  .scope-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+  .scope-list li {
+    font-size: 12px;
+    line-height: 2;
+    color: var(--muted);
+    padding-left: 14px;
+    position: relative;
+  }
+  .scope-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+  }
+
+  /* DELIVERABLES + TIMELINE COMBINED */
+  .del-timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  .del-col h4 {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  .del-item {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    align-items: flex-start;
+  }
+  .del-icon {
+    width: 32px; height: 32px;
+    flex-shrink: 0;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+  .del-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+  .del-text span {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .del-text .badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 2px 8px;
+    margin-top: 5px;
+  }
+
+  /* TIMELINE (right col) */
+  .tl-track {
+    position: relative;
+    padding-left: 52px;
+  }
+  .tl-track::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 6px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 36px;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: all 0.6s ease;
+  }
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -46px; top: 5px;
+    width: 9px; height: 9px;
+    border: 1px solid var(--gold);
+    background: var(--black);
+    border-radius: 50%;
+  }
+  .tl-day {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+  .tl-item h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+  .tl-item p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* BUDGET */
+  .budget-wrap {
+    background: var(--charcoal);
+    padding: 100px 60px;
+  }
+  .budget-inner { max-width: 1300px; margin: 0 auto; }
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .budget-table th {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0 0 18px;
+    text-align: left;
+    font-weight: 400;
+    border-bottom: 1px solid rgba(201,169,110,0.25);
+  }
+  .budget-table th:last-child { text-align: right; }
+  .budget-table td {
+    padding: 20px 0;
+    font-size: 14px;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .budget-table td:first-child { color: var(--white); font-weight: 400; }
+  .budget-table td:last-child {
+    text-align: right;
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+  }
+  .budget-table tr.total td {
+    border-top: 1px solid rgba(201,169,110,0.25);
+    border-bottom: none;
+    padding-top: 28px;
+    color: var(--white);
+  }
+  .budget-table tr.total td:last-child {
+    font-size: 30px;
+    color: var(--gold);
+  }
+  .budget-note {
+    margin-top: 40px;
+    padding: 28px 36px;
+    border: 1px solid rgba(201,169,110,0.18);
+    background: rgba(201,169,110,0.03);
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .budget-note strong { color: var(--gold); font-weight: 400; }
+
+  /* TERMS */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 8px;
+  }
+  .term-card {
+    background: var(--charcoal);
+    padding: 36px 28px;
+  }
+  .term-card h5 {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+  .term-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    text-align: center;
+    padding: 110px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,169,110,0.07) 0%, transparent 65%);
+  }
+  .footer-cta h2 {
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 300;
+    line-height: 0.95;
+    margin-bottom: 36px;
+  }
+  .footer-cta h2 em { font-style: italic; color: var(--gold-light); }
+  .footer-cta p {
+    position: relative;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 44px;
+  }
+  .contact-row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    align-items: center;
+  }
+  .contact-row a {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-row a:hover { color: var(--gold); }
+  .contact-sep {
+    width: 3px; height: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  footer {
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+  .observe {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .observe.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav, .avail-bar { padding: 22px 28px; }
+    .section-wrap { padding: 70px 28px; }
+    .intro-grid, .del-timeline, .terms-grid { grid-template-columns: 1fr; gap: 40px; }
+    .scope-grid { grid-template-columns: 1fr; }
+    .budget-wrap { padding: 70px 28px; }
+    .footer-cta { padding: 80px 28px; }
+    footer { flex-direction: column; gap: 12px; padding: 28px; }
+    .scroll-hint { display: none; }
+    .contact-row { flex-direction: column; gap: 20px; }
+    .contact-sep { display: none; }
+    .terms-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Dual Studios</a>
+  <span class="nav-right">Proposal · Sunreef Yachts</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-video-wrap">
+    <iframe
+      src="https://player.vimeo.com/video/521630606?autoplay=1&muted=1&loop=1&background=1&controls=0&title=0&byline=0&portrait=0"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-tag">Production Proposal · 2025</div>
+  <h1 class="hero-title">Sunreef<br/><em>Yachts</em><br/>Miami</h1>
+  <p class="hero-sub">A cinematic lifestyle production capturing Sunreef's world-class catamarans — created by Dual Studios.</p>
+  <div class="hero-cta">
+    <a href="#budget" class="btn-primary">View Investment</a>
+    <a href="#scope" class="btn-ghost">Explore Scope</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</div>
+
+<!-- AVAILABILITY BAR -->
+<div class="avail-bar">
+  <span class="avail-label">Production Dates</span>
+  <div class="avail-dates">
+    <div class="avail-date">Nov 14 — Fly In <span class="note">Travel Day</span></div>
+    <div class="avail-date">Nov 15 — Shoot Day 1 <span class="note">On Board / On Location</span></div>
+    <div class="avail-date">Nov 16 — Shoot Day 2 <span class="note">On Board / On Location</span></div>
+    <div class="avail-date">Nov 17 — Fly Out <span class="note">Backup Shoot Day</span></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="section-wrap observe">
+  <div class="intro-grid">
+    <div>
+      <div class="section-label">Our Vision</div>
+      <h2>A cinematic<br/><em>centrepiece</em><br/>for the Sunreef brand.</h2>
+    </div>
+    <div class="intro-right">
+      <p>Our goal is to produce a <strong>captivating, high-end lifestyle video</strong> that becomes the marketing centrepiece for Sunreef Yachts — showcasing the craft, innovation, and open-water lifestyle the brand represents.</p>
+      <p>Working closely with the Sunreef team, we will develop a comprehensive shot list and moodboard. Every frame will be considered, every moment intentional. This is <strong>storytelling at sea.</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- SCOPE -->
+<div id="scope" class="section-wrap" style="padding-top: 0; border-top: none;">
+  <div class="section-label observe">Scope of Work</div>
+  <div class="scope-grid">
+    <div class="scope-card observe">
+      <div class="scope-num">01</div>
+      <h3>Pre-Production</h3>
+      <ul class="scope-list">
+        <li>Shot listing & storyboard</li>
+        <li>Music selection & mood direction</li>
+        <li>Client meetings & creative alignment</li>
+        <li>Crew & travel booking</li>
+      </ul>
+    </div>
+    <div class="scope-card observe" style="transition-delay:0.1s">
+      <div class="scope-num">02</div>
+      <h3>Production</h3>
+      <ul class="scope-list">
+        <li>2× cinema production camera kits</li>
+        <li>2× 4K stabilised drone quadcopters</li>
+        <li>Waterproof housings & underwater cameras</li>
+        <li>Running shots from tender & aerial</li>
+        <li>Lifestyle & talent shots on board</li>
+        <li>All decks, amenities & technical areas</li>
+        <li>Charter ambiance — tables, cocktails, service</li>
+        <li>Morning, midday & sunset captures</li>
+      </ul>
+    </div>
+    <div class="scope-card observe" style="transition-delay:0.2s">
+      <div class="scope-num">03</div>
+      <h3>Post-Production</h3>
+      <ul class="scope-list">
+        <li>Professional color grade — all cuts</li>
+        <li>Licensed music sync (1 track)</li>
+        <li>Two rounds of revisions included</li>
+        <li>Delivery via Dropbox</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- DELIVERABLES + TIMELINE COMBINED -->
+<div class="section-wrap observe">
+  <div class="section-label">Deliverables & Timeline</div>
+  <h2 class="section-title">What you receive,<br/><em>and when.</em></h2>
+  <div class="del-timeline">
+
+    <!-- LEFT: What you get -->
+    <div class="del-col">
+      <h4>Video</h4>
+      <div class="del-item">
+        <div class="del-icon">▶</div>
+        <div class="del-text">
+          <strong>Hero Sizzle — 2 to 3 Min</strong>
+          <span>Flagship lifestyle film, professionally color graded.</span>
+          <span class="badge">Day 14</span>
+        </div>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">▶</div>
+        <div class="del-text">
+          <strong>60-Second Cut Down</strong>
+          <span>Condensed edit for digital ads & pre-roll.</span>
+          <span class="badge">Day 14</span>
+        </div>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">▶</div>
+        <div class="del-text">
+          <strong>Two Instagram Reels</strong>
+          <span>Vertical short-form, ready to publish.</span>
+          <span class="badge">Day 14</span>
+        </div>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">♪</div>
+        <div class="del-text">
+          <strong>Licensed Music Sync</strong>
+          <span>One commercially cleared track across all videos.</span>
+        </div>
+      </div>
+
+      <h4 style="margin-top: 40px;">Photography</h4>
+      <div class="del-item">
+        <div class="del-icon">◻</div>
+        <div class="del-text">
+          <strong>115 High-Res Images</strong>
+          <span>Culled, retouched & delivered for immediate use.</span>
+          <span class="badge">Day 10</span>
+        </div>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">◻</div>
+        <div class="del-text">
+          <strong>Full Commercial License</strong>
+          <span>Social, web & paid media — 2-year term.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Timeline -->
+    <div class="del-col">
+      <h4>Post-Production Schedule</h4>
+      <div class="tl-track">
+        <div class="tl-item">
+          <div class="tl-day">Day 10 Post-Shoot</div>
+          <h5>Photography Delivered</h5>
+          <p>All 115 retouched selects via Dropbox.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-day">Day 14 Post-Shoot</div>
+          <h5>Draft 1 — All Video</h5>
+          <p>Full first edit of all video deliverables sent for review.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-day">Day 17 — Feedback Due</div>
+          <h5>Client Notes — Round 1</h5>
+          <p>Consolidated notes from Sunreef team. 3 days from receiving Draft 1.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-day">Day 24 Post-Shoot</div>
+          <h5>Draft 2 — All Video</h5>
+          <p>Revised edit incorporating all feedback.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-day">Day 27 — Feedback Due</div>
+          <h5>Client Notes — Round 2</h5>
+          <p>Final consolidated notes. 3 days from receiving Draft 2.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-day">Day 40 Max · ~25 Days Typical</div>
+          <h5>Final Delivery</h5>
+          <p>All video versions & photo assets delivered in full resolution.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BUDGET -->
+<div id="budget" class="budget-wrap">
+  <div class="budget-inner">
+    <div class="section-label observe">Investment</div>
+    <h2 class="section-title observe">Production<br/><em>budget.</em></h2>
+    <table class="budget-table observe">
+      <thead>
+        <tr>
+          <th>Line Item</th>
+          <th>Description</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pre-Production</td>
+          <td>Shot listing, storyboarding, music selection, crew & travel booking</td>
+          <td>$2,500</td>
+        </tr>
+        <tr>
+          <td>Production Crew</td>
+          <td>Two cinematographers on board for all shoot days</td>
+          <td>$6,000</td>
+        </tr>
+        <tr>
+          <td>Production Equipment</td>
+          <td>Cinema cameras, drones, stabilisation, waterproof housings</td>
+          <td>$3,500</td>
+        </tr>
+        <tr>
+          <td>Talent Fees</td>
+          <td>Two models — lifestyle cast</td>
+          <td>$3,000</td>
+        </tr>
+        <tr>
+          <td>Travel & Accommodations</td>
+          <td>Flights & hotel — crew on board during shoot days</td>
+          <td>$2,000</td>
+        </tr>
+        <tr>
+          <td>Post-Production</td>
+          <td>Edit, color grade, sound mix, music licensing</td>
+          <td>$7,000</td>
+        </tr>
+        <tr>
+          <td>Photography</td>
+          <td>115 retouched selects, 2-year commercial license</td>
+          <td>$3,500</td>
+        </tr>
+        <tr>
+          <td>Direct Expenses & Insurance</td>
+          <td>Miscellaneous production costs + liability at 2.5%</td>
+          <td>$1,000</td>
+        </tr>
+        <tr class="total">
+          <td colspan="2" style="font-family:'Cormorant Garamond',serif; font-size:18px;">Total Investment</td>
+          <td>$28,500</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="budget-note observe">
+      <strong>Note:</strong> Water toy rentals and any food/beverage required for on-camera use are not included. These will be scoped after the final shot list is confirmed. Meals during shoot days are kindly requested to be provided on board.
+    </div>
+  </div>
+</div>
+
+<!-- TERMS -->
+<div class="section-wrap observe">
+  <div class="section-label">Terms</div>
+  <div class="terms-grid">
+    <div class="term-card">
+      <h5>Booking Deposit</h5>
+      <p>25% required to confirm production dates and secure crew, equipment & travel.</p>
+    </div>
+    <div class="term-card">
+      <h5>File Delivery</h5>
+      <p>All photo and video assets delivered electronically via Dropbox in full resolution.</p>
+    </div>
+    <div class="term-card">
+      <h5>Revisions</h5>
+      <p>Two rounds of video revisions included. Additional rounds available at an agreed rate.</p>
+    </div>
+    <div class="term-card">
+      <h5>Acceptance</h5>
+      <p>Proposal is binding upon written confirmation and receipt of booking deposit.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <div class="footer-cta-bg"></div>
+  <h2 class="observe">Let's make<br/><em>something</em><br/>beautiful.</h2>
+  <p class="observe">Ready to move forward? We'd love to bring this to life.</p>
+  <div class="contact-row observe">
+    <a href="mailto:hello@dualstudios.com">hello@dualstudios.com</a>
+    <div class="contact-sep"></div>
+    <a href="tel:+16123883596">(612) 388-3596</a>
+    <div class="contact-sep"></div>
+    <a href="https://dualstudios.com" target="_blank">dualstudios.com</a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 Dual Studios LLC — All Rights Reserved</span>
+  <span>Prepared for Sunreef Yachts</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.observe, .tl-item').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.scope-card').forEach((c, i) => {
+    c.style.transitionDelay = `${i * 0.1}s`;
+  });
+  document.querySelectorAll('.tl-item').forEach((t, i) => {
+    t.style.transitionDelay = `${i * 0.1}s`;
+  });
+
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(8,8,8,0.95)';
+      nav.style.backdropFilter = 'blur(10px)';
+      nav.style.borderBottom = '1px solid rgba(201,169,110,0.1)';
+      nav.style.padding = '18px 60px';
+    } else {
+      nav.style.background = 'transparent';
+      nav.style.backdropFilter = 'none';
+      nav.style.borderBottom = 'none';
+      nav.style.padding = '28px 60px';
+    }
+  });
+</script>
+</body>
+</html>
